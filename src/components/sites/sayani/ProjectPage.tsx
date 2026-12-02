@@ -18,7 +18,7 @@ export function ProjectPage({ project }: { project: Project }) {
     <div className={s.page}>
       <SiteChrome />
       <main className={s.worksMain}>
-        <header className={s.projectHead}>
+        <header className={s.projectHead} data-fade>
           <div className={s.labelBlock}>
             <Link href="/works" className={`${s.label} ${s.link}`}>
               ← All works
@@ -50,7 +50,7 @@ export function ProjectPage({ project }: { project: Project }) {
 
         <Gallery images={project.images} title={project.title} columns={columns} />
 
-        <Link href={`/works/${next.slug}`} className={s.nextProject}>
+        <Link href={`/works/${next.slug}`} className={s.nextProject} data-fade>
           <span className={s.label}>Next project</span>
           <span className={s.nextTitle}>
             {next.title}

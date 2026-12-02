@@ -1,5 +1,6 @@
 "use client";
 
+import gsap from "gsap";
 import { useEffect, useRef, useState } from "react";
 import s from "./site.module.css";
 
@@ -24,6 +25,7 @@ export function Loader({ stickers }: { stickers: string[] }) {
   const [count, setCount] = useState(0);
   const [phase, setPhase] = useState<"loading" | "leaving" | "gone">("loading");
   const stage = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -95,16 +97,26 @@ export function Loader({ stickers }: { stickers: string[] }) {
   }, []);
 
   useEffect(() => {
-    if (phase !== "leaving") return;
+    if (phase !== "leaving" || !root.current) return;
     document.documentElement.style.overflow = "";
-    const id = window.setTimeout(() => setPhase("gone"), 900);
-    return () => window.clearTimeout(id);
+    const el = root.current;
+    // Under a second end to end: stickers pop away, loader fades, page fades up with the hero settling in.
+    const tl = gsap.timeline({ onComplete: () => setPhase("gone") });
+    tl.to(el.querySelectorAll("img"), { scale: 0, duration: 0.35, ease: "power2.in", stagger: 0.015, overwrite: true })
+      .to(el.lastElementChild, { yPercent: 100, duration: 0.45, ease: "power3.in" }, 0)
+      .to(el, { autoAlpha: 0, duration: 0.6, ease: "power2.inOut" }, 0.2)
+      .fromTo(["main", "[data-site-header]"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: "power2.out", clearProps: "opacity,visibility" }, 0.3)
+      .fromTo("[data-intro-media]", { scale: 1.08 }, { scale: 1, duration: 0.9, ease: "power3.out", clearProps: "transform" }, 0.3)
+      .fromTo("[data-intro-title]", { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.8, ease: "power3.out", clearProps: "all" }, 0.4);
+    return () => {
+      tl.kill();
+    };
   }, [phase]);
 
   if (phase === "gone") return null;
 
   return (
-    <div className={`${s.page} ${s.loader}`} data-leaving={phase === "leaving"} aria-hidden="true">
+    <div ref={root} className={`${s.page} ${s.loader}`} aria-hidden="true">
       <div ref={stage}>
         {stickers.slice(0, POOL).map((src) => (
           // eslint-disable-next-line @next/next/no-img-element

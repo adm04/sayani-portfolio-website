@@ -17,7 +17,7 @@ export function Services() {
   };
 
   return (
-    <section className={s.services}>
+    <section className={s.services} data-fade>
       <div className={s.label}>(Services)</div>
       <div className={s.serviceList} onPointerMove={move} onPointerLeave={() => setHover(null)}>
         {services.map((sv, i) => {

@@ -31,7 +31,7 @@ export function SiteChrome() {
 
   return (
     <>
-      <header className={`${s.header} ${open ? s.menuOpen : ""}`}>
+      <header className={`${s.header} ${open ? s.menuOpen : ""}`} data-site-header>
         <Link href="/" className={`${s.label} ${s.link}`}>
           {NAME}®
         </Link>

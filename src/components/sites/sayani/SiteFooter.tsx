@@ -7,7 +7,7 @@ import s from "./site.module.css";
 export function SiteFooter({ current }: { current: "home" | "works" }) {
   return (
     <footer className={s.footer} id="contact">
-      <div className={s.cta}>
+      <div className={s.cta} data-fade>
         <div className={s.label}>(Contact)</div>
         <a href={`mailto:${EMAIL}`} className={s.ctaHeadline}>
           Let&apos;s work together

@@ -1452,12 +1452,6 @@
   overflow: hidden;
   background: #ebebe8;
   color: #1c1b19;
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 0.9s var(--ease);
-}
-
-.loader[data-leaving="true"] {
-  clip-path: inset(0 0 100% 0);
 }
 
 .sticker {

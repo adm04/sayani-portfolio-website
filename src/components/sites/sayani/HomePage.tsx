@@ -77,7 +77,7 @@ export function HomePage() {
           })}
         </section>
 
-        <Link href="/works" className={s.seeAll}>
+        <Link href="/works" className={s.seeAll} data-fade>
           <span>
             <span className={s.title}>See all works</span>
             <span className={s.number}>({projects.length})</span>
@@ -106,11 +106,11 @@ export function HomePage() {
         <Services />
 
         <section className={s.about} id="about">
-          <figure className={s.portraitFigure}>
+          <figure className={s.portraitFigure} data-fade>
             <img className={s.portrait} src={portrait.src} alt="Vector illustration by Sayani Ghosh" />
             <figcaption className={s.label}>Vector illustration, personal work</figcaption>
           </figure>
-          <div className={s.aboutContent}>
+          <div className={s.aboutContent} data-fade>
             <div className={s.label}>(About)</div>
             <RevealText
               as="div"
@@ -142,7 +142,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className={s.clients}>
+        <section className={s.clients} data-fade>
           <div className={s.label}>(Brands I&apos;ve designed for)</div>
           <div className={s.clientGrid}>
             {clients.map((c) => (

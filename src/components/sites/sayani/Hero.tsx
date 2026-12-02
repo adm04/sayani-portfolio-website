@@ -23,7 +23,7 @@ export function Hero() {
   return (
     <section className={s.hero} aria-label="Selected work">
       {heroSlides.map(({ shot, label }, i) => (
-        <div key={shot.src} className={s.slide} data-active={i === index} data-prev={i === prev}>
+        <div key={shot.src} className={s.slide} data-intro-media data-active={i === index} data-prev={i === prev}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={s.slideBackdrop} src={shot.thumb} alt="" aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -44,7 +44,7 @@ export function Hero() {
           <span>Portfolio 2026</span>
           <span>Scroll ↓</span>
         </div>
-        <h1 className={s.heroTitle}>{NAME.toUpperCase()}</h1>
+        <h1 className={s.heroTitle} data-intro-title>{NAME.toUpperCase()}</h1>
         <div className={`${s.heroCounter} ${s.label}`}>
           <span style={{ fontVariantNumeric: "tabular-nums" }}>
             {pad(index + 1)} / {pad(heroSlides.length)}

@@ -10,7 +10,7 @@ export function WorksPage() {
     <div className={s.page}>
       <SiteChrome />
       <main className={s.worksMain}>
-        <header className={s.pageHead}>
+        <header className={s.pageHead} data-fade>
           <div className={s.label}>(Works)</div>
           <h1 className={s.pageTitle}>
             Selected work <span className={s.number}>({projects.length})</span>
@@ -25,7 +25,7 @@ export function WorksPage() {
           {projects.map((p, i) => {
             const cover = coverOf(p);
             return (
-              <li key={p.slug}>
+              <li key={p.slug} data-fade>
                 <Link href={`/works/${p.slug}`} className={s.workCard}>
                   <span className={s.workThumb}>
                     <img
