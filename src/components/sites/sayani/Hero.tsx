@@ -21,7 +21,7 @@ export function Hero() {
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <section className={s.hero} aria-label="Selected work">
+    <section className={s.hero} aria-label="Selected work" data-ripple>
       {heroSlides.map(({ shot, label }, i) => (
         <div key={shot.src} className={s.slide} data-intro-media data-active={i === index} data-prev={i === prev}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -29,6 +29,7 @@ export function Hero() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className={s.slideArt}
+            data-ripple-target
             src={shot.src}
             alt={`${label}, design by ${NAME}`}
             style={{ "--r": shot.w / shot.h } as React.CSSProperties}

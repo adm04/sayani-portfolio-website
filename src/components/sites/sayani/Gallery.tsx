@@ -33,7 +33,7 @@ export function Gallery({ images, title, columns }: { images: Shot[]; title: str
     <>
       <div className={s.gallery} data-cols={columns}>
         {images.map((img, i) => (
-          <button key={img.src} type="button" className={s.galleryItem} data-fade onClick={() => setOpen(i)}>
+          <button key={img.src} type="button" className={s.galleryItem} data-fade data-cursor="Zoom" onClick={() => setOpen(i)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={columns === 1 ? img.src : img.thumb}

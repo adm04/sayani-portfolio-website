@@ -26,8 +26,8 @@ export function WorksPage() {
             const cover = coverOf(p);
             return (
               <li key={p.slug} data-fade>
-                <Link href={`/works/${p.slug}`} className={s.workCard}>
-                  <span className={s.workThumb}>
+                <Link href={`/works/${p.slug}`} className={s.workCard} data-cursor="View" data-transition>
+                  <span className={s.workThumb} data-ripple>
                     <img
                       src={cover.thumb}
                       alt={p.title}

@@ -3,7 +3,10 @@ import localFont from "next/font/local";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { loaderStickers } from "@/components/sites/sayani/data";
+import { Cursor } from "@/components/sites/sayani/Cursor";
 import { Loader } from "@/components/sites/sayani/Loader";
+import { PageTransition } from "@/components/sites/sayani/PageTransition";
+import { Ripple } from "@/components/sites/sayani/Ripple";
 import { SmoothScroll } from "@/components/sites/sayani/SmoothScroll";
 
 const switzer = localFont({
@@ -36,6 +39,9 @@ export default function RootLayout({
       <body style={{ background: "#f5f3ef" }} suppressHydrationWarning>
         <SmoothScroll />
         <Loader stickers={loaderStickers} />
+        <Cursor />
+        <Ripple />
+        <PageTransition />
         {children}
       </body>
     </html>

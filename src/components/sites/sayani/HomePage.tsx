@@ -52,14 +52,14 @@ export function HomePage() {
           {featured.map((p) => {
             const cover = coverOf(p);
             return (
-              <Link key={p.slug} href={`/works/${p.slug}`} className={s.card}>
+              <Link key={p.slug} href={`/works/${p.slug}`} className={s.card} data-cursor="View" data-transition data-ripple>
                 <img className={s.backdrop} src={cover.thumb} alt="" aria-hidden="true" />
                 <div className={s.shade} />
                 <div
                   className={`${s.media} ${p.wide ? s.mediaWide : ""}`}
                   style={{ "--ratio": Math.max(cover.w / cover.h, 0.8) } as React.CSSProperties}
                 >
-                  <img src={cover.src} alt={p.title} style={{ objectPosition: p.coverPosition }} />
+                  <img src={cover.src} alt={p.title} data-ripple-target style={{ objectPosition: p.coverPosition }} />
                 </div>
                 <div className={s.caption}>
                   <div className={s.captionHead}>
@@ -93,6 +93,7 @@ export function HomePage() {
                   key={`${shot.src}-${i}`}
                   href={`/works/${slug}`}
                   className={s.stripItem}
+                  data-cursor="View"
                   aria-hidden={i >= stripShots.length}
                   tabIndex={i >= stripShots.length ? -1 : undefined}
                 >
